@@ -115,9 +115,6 @@ secrets.json
 *.p12
 *.pfx
 
-# Netlify
-.netlify/
-
 # Personal/Sensitive Files
 # Note: Replace placeholder files with your actual files before deployment
 # - client/public/resume.pdf (add your actual resume)

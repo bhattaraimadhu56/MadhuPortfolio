@@ -28,7 +28,7 @@ export default function Footer() {
   const location = profileConfig.location || "New Zealand";
   const email = contactInfo.primaryEmail || "madhu.datainsights@gmail.com";
   const socialLinks: SocialLink[] = global.socialLinks || [];
-  const sections = footerConfig.sections || [];
+  const sections: { links: QuickLink[] }[] = footerConfig.sections || [];
   const fullName = profileConfig.fullName || "Madhu Bhattarai";
   const currentYear = new Date().getFullYear();
   const copyright = footerConfig.copyright || `© ${currentYear} ${fullName}. All rights reserved.`;

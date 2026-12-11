@@ -1,0 +1,7 @@
+packages:
+  - .
+
+# esbuild downloads its platform-specific binary during install. No other
+# dependency install scripts are needed for this project.
+onlyBuiltDependencies:
+  - esbuild

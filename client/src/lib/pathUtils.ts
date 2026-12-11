@@ -47,7 +47,7 @@ export function resolveAssetPath(path: string): string {
  * @param pathKeys - Array of keys that contain paths to resolve (e.g., ['image', 'profileImage', 'logo'])
  * @returns The object with resolved paths
  */
-export function resolvePathsInObject(obj: any, pathKeys: string[] = ['image', 'profileImage', 'logo', 'appLogo', 'faviconPath', 'appleTouchIconPath', 'resumeFileName']): any {
+export function resolvePathsInObject(obj: any, pathKeys: string[] = ['image', 'profileImage', 'logo', 'logoPath', 'appLogo', 'faviconPath', 'appleTouchIconPath', 'resumeFileName', 'featuredImage', 'coverImage', 'thumbnail']): any {
   if (!obj || typeof obj !== 'object') {
     return obj;
   }

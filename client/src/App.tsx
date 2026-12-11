@@ -15,54 +15,35 @@ import Contact from "./pages/Contact";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import BlogPost from "./pages/BlogPost";
-import { AdminProvider } from "./contexts/AdminContext";
-import { AdminPasswordDialog } from "./components/AdminPasswordDialog";
-import { AdminIndicator } from "./components/AdminIndicator";
 import { lazy, Suspense } from "react";
-import { useAdmin } from "./contexts/AdminContext";
-
-// Lazy load admin editor to avoid loading it for regular users
-const AdminEditor = lazy(() => import("./pages/AdminEditor"));
 
 function AppRoutes() {
-  const { isAuthenticated } = useAdmin();
-  
+  if (import.meta.env.DEV && window.location.pathname === "/__cms") {
+    // Keep the local editor import inside this development-only branch so its
+    // source path and UI are removed entirely from production output.
+    const localSource = "/src/pages/LocalCms.tsx";
+    const LocalCms = lazy(() => import(/* @vite-ignore */ localSource));
+    return (
+      <Suspense fallback={<div className="p-8 text-center">Opening the local editor…</div>}>
+        <LocalCms />
+      </Suspense>
+    );
+  }
+
   return (
     <>
       <Header />
       <Switch>
-        <Route path={"/"} component={Home} />
+        <Route path="/" component={Home} />
         <Route path="/about" component={About} />
         <Route path="/portfolio" component={Portfolio} />
         <Route path="/blog" component={Blog} />
         <Route path="/blog/:slug" component={BlogPost} />
         <Route path="/contact" component={Contact} />
-        <Route path={"/404"} component={NotFound} />
-        
-        {/* Admin route - only accessible when authenticated */}
-        {isAuthenticated && (
-          <Route path="/admin">
-            <Suspense fallback={
-              <div className="min-h-screen flex items-center justify-center">
-                <div className="text-center">
-                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-                  <p className="text-muted-foreground">Loading Admin Editor...</p>
-                </div>
-              </div>
-            }>
-              <AdminEditor />
-            </Suspense>
-          </Route>
-        )}
-
-        {/* Final fallback route */}
+        <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>
       <Footer />
-      
-      {/* Admin components - only shown when needed */}
-      <AdminPasswordDialog />
-      <AdminIndicator />
     </>
   );
 }
@@ -72,24 +53,18 @@ interface AppProps {
 }
 
 function App({ appData }: AppProps) {
-   useScrollToTop(); 
+  useScrollToTop();
   return (
     <ErrorBoundary>
       <DataProvider appData={appData}>
-        <AdminProvider>
-          <ThemeProvider
-            defaultTheme="dark"
-            switchable
-          >
-            <TooltipProvider>
-              {/*  To show in github hosting with custom domain/... */} 
-              <Router base={import.meta.env.BASE_URL}>
-                <Toaster />
-                <AppRoutes />
-              </Router>
-            </TooltipProvider>
-          </ThemeProvider>
-        </AdminProvider>
+        <ThemeProvider defaultTheme="dark" switchable={appData.global.header.enableThemeToggle !== false}>
+          <TooltipProvider>
+            <Router base={import.meta.env.BASE_URL}>
+              <Toaster />
+              <AppRoutes />
+            </Router>
+          </TooltipProvider>
+        </ThemeProvider>
       </DataProvider>
     </ErrorBoundary>
   );

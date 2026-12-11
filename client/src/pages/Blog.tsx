@@ -10,19 +10,35 @@ export default function Blog() {
 
   const pageTitle = blogConfig.pageTitle || "Blog";
   const pageSubtitle = blogConfig.pageSubtitle || "Articles & Insights";
-  const posts = blogConfig.posts || [];
+  // Existing records without a status remain published for backwards compatibility.
+  const posts = (blogConfig.posts || []).filter(
+    (post: any) => post.status !== "draft",
+  );
 
-  const filteredPosts = posts.filter((post: any) =>
-    post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    post.excerpt.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredPosts = posts.filter(
+    (post: any) =>
+      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
-    <div style={{ backgroundColor: "var(--color-bg)", color: "var(--color-text)", minHeight: "100vh" }}>
+    <div
+      style={{
+        backgroundColor: "var(--color-bg)",
+        color: "var(--color-text)",
+        minHeight: "100vh",
+      }}
+    >
       {/* Banner Slider Component */}
 
       {/* Page Header */}
-      <section style={{ padding: "clamp(40px, 8vw, 60px) 0", backgroundColor: "var(--color-bg-secondary)", borderBottom: "1px solid var(--color-border)" }}>
+      <section
+        style={{
+          padding: "clamp(40px, 8vw, 60px) 0",
+          backgroundColor: "var(--color-bg-secondary)",
+          borderBottom: "1px solid var(--color-border)",
+        }}
+      >
         <div className="container">
           <div style={{ padding: "0 var(--spacing-md)", textAlign: "center" }}>
             <h1
@@ -50,9 +66,21 @@ export default function Blog() {
       </section>
 
       {/* Search Section */}
-      <section style={{ padding: "clamp(32px, 6vw, 48px) 0", backgroundColor: "var(--color-bg)", borderBottom: "1px solid var(--color-border)" }}>
+      <section
+        style={{
+          padding: "clamp(32px, 6vw, 48px) 0",
+          backgroundColor: "var(--color-bg)",
+          borderBottom: "1px solid var(--color-border)",
+        }}
+      >
         <div className="container">
-          <div style={{ padding: "0 var(--spacing-md)", maxWidth: "600px", margin: "0 auto" }}>
+          <div
+            style={{
+              padding: "0 var(--spacing-md)",
+              maxWidth: "600px",
+              margin: "0 auto",
+            }}
+          >
             <div
               style={{
                 position: "relative",
@@ -71,12 +99,15 @@ export default function Blog() {
               />
               <input
                 type="text"
-                placeholder="Search articles..."
+                placeholder={
+                  blogConfig.searchPlaceholder || "Search articles..."
+                }
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 style={{
                   width: "100%",
-                  padding: "clamp(12px, 2vw, 16px) clamp(12px, 3vw, 16px) clamp(12px, 2vw, 16px) clamp(40px, 6vw, 48px)",
+                  padding:
+                    "clamp(12px, 2vw, 16px) clamp(12px, 3vw, 16px) clamp(12px, 2vw, 16px) clamp(40px, 6vw, 48px)",
                   borderRadius: "var(--radius-md)",
                   border: "2px solid var(--color-border)",
                   backgroundColor: "var(--color-bg-secondary)",
@@ -86,11 +117,14 @@ export default function Blog() {
                   fontFamily: "inherit",
                 }}
                 onFocus={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 0 3px var(--color-primary-light)";
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "var(--color-primary)";
+                  (e.currentTarget as HTMLElement).style.boxShadow =
+                    "0 0 0 3px var(--color-primary-light)";
                 }}
                 onBlur={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "var(--color-border)";
                   (e.currentTarget as HTMLElement).style.boxShadow = "none";
                 }}
               />
@@ -100,20 +134,26 @@ export default function Blog() {
       </section>
 
       {/* Blog Posts Grid - 60% of original size */}
-      <section style={{ padding: "clamp(40px, 8vw, 80px) 0", backgroundColor: "var(--color-bg)" }}>
+      <section
+        style={{
+          padding: "clamp(40px, 8vw, 80px) 0",
+          backgroundColor: "var(--color-bg)",
+        }}
+      >
         <div className="container">
           <div style={{ padding: "0 var(--spacing-md)" }}>
             {filteredPosts.length > 0 ? (
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(clamp(200px, 60vw, 280px), 1fr))",
+                  gridTemplateColumns:
+                    "repeat(auto-fill, minmax(clamp(200px, 60vw, 280px), 1fr))",
                   gap: "clamp(16px, 3vw, 24px)",
                 }}
               >
                 {filteredPosts.map((post: any, index: number) => (
                   <DynamicLink
-                    key={index}
+                    key={post.slug || index}
                     href={`/blog/${post.slug}`}
                     style={{
                       textDecoration: "none",
@@ -134,14 +174,20 @@ export default function Blog() {
                         cursor: "pointer",
                       }}
                       onMouseEnter={(e) => {
-                        (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                        (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-lg)";
-                        (e.currentTarget as HTMLElement).style.transform = "translateY(-6px)";
+                        (e.currentTarget as HTMLElement).style.borderColor =
+                          "var(--color-primary)";
+                        (e.currentTarget as HTMLElement).style.boxShadow =
+                          "var(--shadow-lg)";
+                        (e.currentTarget as HTMLElement).style.transform =
+                          "translateY(-6px)";
                       }}
                       onMouseLeave={(e) => {
-                        (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                        (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
-                        (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+                        (e.currentTarget as HTMLElement).style.borderColor =
+                          "var(--color-border)";
+                        (e.currentTarget as HTMLElement).style.boxShadow =
+                          "var(--shadow-sm)";
+                        (e.currentTarget as HTMLElement).style.transform =
+                          "translateY(0)";
                       }}
                     >
                       {/* Blog Image */}
@@ -164,19 +210,37 @@ export default function Blog() {
                               transition: "transform var(--transition-base)",
                             }}
                             onMouseEnter={(e) => {
-                              (e.currentTarget as HTMLElement).style.transform = "scale(1.05)";
+                              (e.currentTarget as HTMLElement).style.transform =
+                                "scale(1.05)";
                             }}
                             onMouseLeave={(e) => {
-                              (e.currentTarget as HTMLElement).style.transform = "scale(1)";
+                              (e.currentTarget as HTMLElement).style.transform =
+                                "scale(1)";
                             }}
                           />
                         </div>
                       )}
 
                       {/* Blog Content */}
-                      <div style={{ padding: "clamp(12px, 2vw, 16px)", flex: "1", display: "flex", flexDirection: "column", gap: "8px" }}>
+                      <div
+                        style={{
+                          padding: "clamp(12px, 2vw, 16px)",
+                          flex: "1",
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "8px",
+                        }}
+                      >
                         {/* Category & Date */}
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            gap: "8px",
+                            flexWrap: "wrap",
+                          }}
+                        >
                           {post.category && (
                             <span
                               style={{
@@ -237,22 +301,31 @@ export default function Blog() {
 
                         {/* Tags */}
                         {post.tags && post.tags.length > 0 && (
-                          <div style={{ display: "flex", flexWrap: "wrap", gap: "4px", marginTop: "6px" }}>
-                            {post.tags.slice(0, 2).map((tag: string, tagIndex: number) => (
-                              <span
-                                key={tagIndex}
-                                style={{
-                                  fontSize: "clamp(0.65rem, 1.3vw, 0.75rem)",
-                                  padding: "2px 6px",
-                                  backgroundColor: "var(--color-bg)",
-                                  color: "var(--color-primary)",
-                                  borderRadius: "var(--radius-sm)",
-                                  fontWeight: "500",
-                                }}
-                              >
-                                #{tag}
-                              </span>
-                            ))}
+                          <div
+                            style={{
+                              display: "flex",
+                              flexWrap: "wrap",
+                              gap: "4px",
+                              marginTop: "6px",
+                            }}
+                          >
+                            {post.tags
+                              .slice(0, 2)
+                              .map((tag: string, tagIndex: number) => (
+                                <span
+                                  key={tagIndex}
+                                  style={{
+                                    fontSize: "clamp(0.65rem, 1.3vw, 0.75rem)",
+                                    padding: "2px 6px",
+                                    backgroundColor: "var(--color-bg)",
+                                    color: "var(--color-primary)",
+                                    borderRadius: "var(--radius-sm)",
+                                    fontWeight: "500",
+                                  }}
+                                >
+                                  #{tag}
+                                </span>
+                              ))}
                           </div>
                         )}
 
@@ -278,7 +351,12 @@ export default function Blog() {
                 ))}
               </div>
             ) : (
-              <div style={{ textAlign: "center", padding: "clamp(40px, 8vw, 80px) 0" }}>
+              <div
+                style={{
+                  textAlign: "center",
+                  padding: "clamp(40px, 8vw, 80px) 0",
+                }}
+              >
                 <p
                   style={{
                     fontSize: "clamp(1rem, 2vw, 1.25rem)",

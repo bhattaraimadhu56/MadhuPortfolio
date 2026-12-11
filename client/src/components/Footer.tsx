@@ -24,17 +24,23 @@ export default function Footer() {
   const profileConfig = global.profile || {};
   const contactInfo = global.contact_info || {};
 
-  const description = footerConfig.description || ""; 
+  const description = footerConfig.description || "";
   const location = profileConfig.location || "New Zealand";
-  const email = contactInfo.primaryEmail || "madhu.datainsights@gmail.com";
+  const email = contactInfo.primaryEmail || "reach@madhudata.com";
   const socialLinks: SocialLink[] = global.socialLinks || [];
-  const sections = footerConfig.sections || [];
+  const sections: { title?: string; links: QuickLink[] }[] =
+    footerConfig.sections || [];
   const fullName = profileConfig.fullName || "Madhu Bhattarai";
   const currentYear = new Date().getFullYear();
-  const copyright = footerConfig.copyright || `© ${currentYear} ${fullName}. All rights reserved.`;
+  const copyrightTemplate =
+    footerConfig.copyright || `© {{year}} ${fullName}. All rights reserved.`;
+  const copyright = copyrightTemplate.replace(
+    /\{\{year\}\}/g,
+    String(currentYear),
+  );
 
   // Extract all quick links into a single flat array for the horizontal menu
-  const quickLinks: QuickLink[] = sections.flatMap(section => section.links);
+  const quickLinks: QuickLink[] = sections.flatMap((section) => section.links);
 
   const getSocialIcon = (iconName: string) => {
     switch (iconName.toLowerCase()) {
@@ -61,6 +67,18 @@ export default function Footer() {
       }}
     >
       <div className="container">
+        {description && (
+          <p
+            style={{
+              margin: "clamp(24px, 4vw, 36px) 0 0",
+              textAlign: "center",
+              color: "var(--color-text-secondary)",
+              fontWeight: 600,
+            }}
+          >
+            {description}
+          </p>
+        )}
         {/* Top Section: Quick Menu and Social Links */}
         <div
           style={{
@@ -72,7 +90,71 @@ export default function Footer() {
           }}
         >
           {/* Quick Menu - Horizontal and Attractive */}
-          <nav>
+          <nav aria-label="Footer links">
+            {sections.length === 1 && sections[0]?.title && (
+              <p
+                style={{
+                  margin: "0 0 10px",
+                  textAlign: "center",
+                  fontWeight: 700,
+                  color: "var(--color-text)",
+                }}
+              >
+                {sections[0].title}
+              </p>
+            )}
+            {sections.length > 1 && (
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "center",
+                  gap: "clamp(24px, 5vw, 48px)",
+                }}
+              >
+                {sections.map((section: any, index: number) => (
+                  <div key={index}>
+                    <p
+                      style={{
+                        margin: "0 0 10px",
+                        textAlign: "center",
+                        fontWeight: 700,
+                        color: "var(--color-text)",
+                      }}
+                    >
+                      {section.title}
+                    </p>
+                    <ul
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        justifyContent: "center",
+                        gap: "clamp(16px, 4vw, 32px)",
+                        listStyle: "none",
+                        padding: 0,
+                        margin: 0,
+                      }}
+                    >
+                      {(section.links || []).map((link: QuickLink) => (
+                        <li key={link.href}>
+                          <DynamicLink
+                            href={link.href}
+                            variant="footer"
+                            style={{
+                              color: "var(--color-text-secondary)",
+                              textDecoration: "none",
+                              fontWeight: 600,
+                            }}
+                          >
+                            {link.label}
+                          </DynamicLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
             <ul
               style={{
                 display: "flex",
@@ -84,37 +166,39 @@ export default function Footer() {
                 margin: 0,
               }}
             >
-              {quickLinks.map((link: QuickLink) => (
-                <li key={link.href}>
-                  <DynamicLink
-                    href={link.href}
-                    variant="footer"
-                    style={{
-                      fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                      fontWeight: "600",
-                      color: "var(--color-text-secondary)",
-                      transition: "all var(--transition-fast)",
-                      padding: "4px 8px",
-                      borderRadius: "var(--radius-sm)",
-                      textDecoration: "none",
-                    }}
-                    onMouseEnter={(e) => {
-                      const el = e.currentTarget as HTMLElement;
-                      el.style.color = "var(--color-primary)";
-                      el.style.backgroundColor = "var(--color-primary-light)";
-                      el.style.boxShadow = "0 0 10px var(--color-primary-light)";
-                    }}
-                    onMouseLeave={(e) => {
-                      const el = e.currentTarget as HTMLElement;
-                      el.style.color = "var(--color-text-secondary)";
-                      el.style.backgroundColor = "transparent";
-                      el.style.boxShadow = "none";
-                    }}
-                  >
-                    {link.label}
-                  </DynamicLink>
-                </li>
-              ))}
+              {sections.length <= 1 &&
+                quickLinks.map((link: QuickLink) => (
+                  <li key={link.href}>
+                    <DynamicLink
+                      href={link.href}
+                      variant="footer"
+                      style={{
+                        fontSize: "clamp(0.9rem, 2vw, 1rem)",
+                        fontWeight: "600",
+                        color: "var(--color-text-secondary)",
+                        transition: "all var(--transition-fast)",
+                        padding: "4px 8px",
+                        borderRadius: "var(--radius-sm)",
+                        textDecoration: "none",
+                      }}
+                      onMouseEnter={(e) => {
+                        const el = e.currentTarget as HTMLElement;
+                        el.style.color = "var(--color-primary)";
+                        el.style.backgroundColor = "var(--color-primary-light)";
+                        el.style.boxShadow =
+                          "0 0 10px var(--color-primary-light)";
+                      }}
+                      onMouseLeave={(e) => {
+                        const el = e.currentTarget as HTMLElement;
+                        el.style.color = "var(--color-text-secondary)";
+                        el.style.backgroundColor = "transparent";
+                        el.style.boxShadow = "none";
+                      }}
+                    >
+                      {link.label}
+                    </DynamicLink>
+                  </li>
+                ))}
             </ul>
           </nav>
 
@@ -173,7 +257,12 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div style={{ borderTop: "1px solid var(--color-border)", margin: "0 0 clamp(20px, 4vw, 30px) 0" }} />
+        <div
+          style={{
+            borderTop: "1px solid var(--color-border)",
+            margin: "0 0 clamp(20px, 4vw, 30px) 0",
+          }}
+        />
 
         {/* Bottom Section: Copyright and Contact */}
         <div
@@ -189,12 +278,19 @@ export default function Footer() {
             color: "var(--color-text-secondary)",
           }}
         >
-          <p style={{ margin: 0, fontWeight: "600", color: "var(--color-text)" }}>
+          <p
+            style={{ margin: 0, fontWeight: "600", color: "var(--color-text)" }}
+          >
             {copyright}
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <MapPin size={16} style={{ flexShrink: 0, color: "var(--color-accent)" }} />
-            <span style={{ color: "var(--color-text-secondary)" }}>{location}</span>
+            <MapPin
+              size={16}
+              style={{ flexShrink: 0, color: "var(--color-accent)" }}
+            />
+            <span style={{ color: "var(--color-text-secondary)" }}>
+              {location}
+            </span>
           </div>
           <a
             href={`mailto:${email}`}

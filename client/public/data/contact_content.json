@@ -20,11 +20,19 @@
         "required": true
       },
       {
+        "name": "phone",
+        "label": "Phone Number",
+        "type": "tel",
+        "placeholder": "",
+        "required": false
+      },
+      {
         "name": "subject",
         "label": "Subject",
         "type": "text",
         "placeholder": "What is this about?",
-        "required": true
+        "required": true,
+        "showOnWebsite": false
       },
       {
         "name": "message",
@@ -36,6 +44,17 @@
     ],
     "submitButton": "Send Message",
     "successMessage": "Thank you for your message! I'll get back to you soon.",
-    "errorMessage": "There was an error sending your message. Please try again."
+    "errorMessage": "There was an error sending your message. Please try again.",
+    "submissionEndpoint": "https://formspree.io/f/mblvazwn",
+    "showDescription": false,
+    "showPlaceholders": false
+  },
+  "contactMethodLabels": {
+    "email": "Email",
+    "phone": "Phone",
+    "linkedin": "LinkedIn",
+    "linkedinAction": "Connect on LinkedIn",
+    "github": "GitHub",
+    "githubAction": "View GitHub Profile"
   }
 }

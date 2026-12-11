@@ -35,13 +35,15 @@
         "degree": "Graduate Diploma in Information Technology",
         "school": "Auckland Institute of Studies",
         "year": "2016",
-        "details": "Graduated with honors. Specialized in statistical analysis and machine learning."
+        "details": "Graduated with honors. Specialized in statistical analysis and machine learning.",
+        "showDetails": false
       },
       {
         "degree": "Data Analytics Certification",
         "school": "Online Platform",
         "year": "2020",
-        "details": "Advanced data analysis and visualization. Completed capstone project on predictive analytics."
+        "details": "Advanced data analysis and visualization. Completed capstone project on predictive analytics.",
+        "showDetails": false
       }
     ]
   },
@@ -64,5 +66,6 @@
         "year": "2023"
       }
     ]
-  }
+  },
+  "resumeButtonLabel": "Download Resume"
 }

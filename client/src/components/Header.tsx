@@ -11,15 +11,17 @@ interface NavLink {
   href: string;
 }
 
-
-export default function Header( ) {
+export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location] = useLocation();
   const { theme, toggleTheme, switchable } = useTheme();
   const { global } = useAppData();
-  
+
   const siteTitle = global.metadata.siteTitle || "Portfolio";
   const logo = global.header.appLogo || resolveAssetPath("/images/logo.png");
+  const mobileMenuEnabled = global.header.enableMobileMenu !== false;
+  const themeToggleEnabled = global.header.enableThemeToggle !== false;
+  const controlLabels = global.header.interfaceLabels || {};
   const navLinks: NavLink[] = global.header.navigationLinks || [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
@@ -39,9 +41,16 @@ export default function Header( ) {
   return (
     <header
       style={{
-        backgroundColor: theme === 'light' ? "var(--color-menu-bg)" : "var(--color-bg-secondary)",
-        borderBottom: theme === 'light' ? "2px solid var(--color-menu-border)" : "1px solid var(--color-border)",
-        boxShadow: theme === 'light' ? "0 2px 8px var(--color-menu-shadow)" : "none",
+        backgroundColor:
+          theme === "light"
+            ? "var(--color-menu-bg)"
+            : "var(--color-bg-secondary)",
+        borderBottom:
+          theme === "light"
+            ? "2px solid var(--color-menu-border)"
+            : "1px solid var(--color-border)",
+        boxShadow:
+          theme === "light" ? "0 2px 8px var(--color-menu-shadow)" : "none",
         transition: "all var(--transition-base)",
         position: "sticky",
         top: 0,
@@ -74,7 +83,7 @@ export default function Header( ) {
               {logo && (
                 <img
                   src={logo}
-                  alt="Logo"
+                  alt={global.header.appName || siteTitle}
                   style={{
                     height: "40px",
                     width: "40px",
@@ -86,12 +95,16 @@ export default function Header( ) {
                     flexShrink: 0,
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                    (e.currentTarget as HTMLElement).style.boxShadow = "0 0 0 4px var(--color-primary-light)";
+                    (e.currentTarget as HTMLElement).style.borderColor =
+                      "var(--color-primary)";
+                    (e.currentTarget as HTMLElement).style.boxShadow =
+                      "0 0 0 4px var(--color-primary-light)";
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary-light)";
-                    (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
+                    (e.currentTarget as HTMLElement).style.borderColor =
+                      "var(--color-primary-light)";
+                    (e.currentTarget as HTMLElement).style.boxShadow =
+                      "var(--shadow-sm)";
                   }}
                 />
               )}
@@ -127,9 +140,15 @@ export default function Header( ) {
                       padding: "12px 20px",
                       borderRadius: "var(--radius-lg)",
                       transition: "all var(--transition-fast)",
-                      border: active ? "2px solid var(--color-primary)" : "2px solid transparent",
-                      backgroundColor: active ? "var(--color-primary-light)" : "transparent",
-                      color: active ? "var(--color-primary)" : "var(--color-text-secondary)",
+                      border: active
+                        ? "2px solid var(--color-primary)"
+                        : "2px solid transparent",
+                      backgroundColor: active
+                        ? "var(--color-primary-light)"
+                        : "transparent",
+                      color: active
+                        ? "var(--color-primary)"
+                        : "var(--color-text-secondary)",
                       cursor: "pointer",
                       textAlign: "center",
                       position: "relative",
@@ -137,20 +156,30 @@ export default function Header( ) {
                     }}
                     onMouseEnter={(e) => {
                       if (!active) {
-                        (e.currentTarget as HTMLElement).style.color = "var(--color-primary)";
-                        (e.currentTarget as HTMLElement).style.backgroundColor = "var(--color-primary-light)";
-                        (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                        (e.currentTarget as HTMLElement).style.boxShadow = "0 0 20px rgba(0, 102, 255, 0.4)";
-                        (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
+                        (e.currentTarget as HTMLElement).style.color =
+                          "var(--color-primary)";
+                        (e.currentTarget as HTMLElement).style.backgroundColor =
+                          "var(--color-primary-light)";
+                        (e.currentTarget as HTMLElement).style.borderColor =
+                          "var(--color-primary)";
+                        (e.currentTarget as HTMLElement).style.boxShadow =
+                          "0 0 20px rgba(0, 102, 255, 0.4)";
+                        (e.currentTarget as HTMLElement).style.transform =
+                          "translateY(-2px)";
                       }
                     }}
                     onMouseLeave={(e) => {
                       if (!active) {
-                        (e.currentTarget as HTMLElement).style.color = "var(--color-text-secondary)";
-                        (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
-                        (e.currentTarget as HTMLElement).style.borderColor = "transparent";
-                        (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                        (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+                        (e.currentTarget as HTMLElement).style.color =
+                          "var(--color-text-secondary)";
+                        (e.currentTarget as HTMLElement).style.backgroundColor =
+                          "transparent";
+                        (e.currentTarget as HTMLElement).style.borderColor =
+                          "transparent";
+                        (e.currentTarget as HTMLElement).style.boxShadow =
+                          "none";
+                        (e.currentTarget as HTMLElement).style.transform =
+                          "translateY(0)";
                       }
                     }}
                   >
@@ -171,7 +200,7 @@ export default function Header( ) {
             }}
           >
             {/* Theme Toggle Button - Rounded Circle with Border and Hover Effect */}
-            {switchable && (
+            {switchable && themeToggleEnabled && (
               <button
                 onClick={toggleTheme}
                 style={{
@@ -190,14 +219,26 @@ export default function Header( ) {
                   flexShrink: 0,
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 0 4px var(--color-primary-light)";
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "var(--color-primary)";
+                  (e.currentTarget as HTMLElement).style.boxShadow =
+                    "0 0 0 4px var(--color-primary-light)";
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary-light)";
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "var(--color-primary-light)";
                   (e.currentTarget as HTMLElement).style.boxShadow = "none";
                 }}
-                title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+                title={
+                  theme === "light"
+                    ? controlLabels.switchToDark || "Switch to Dark Mode"
+                    : controlLabels.switchToLight || "Switch to Light Mode"
+                }
+                aria-label={
+                  theme === "light"
+                    ? controlLabels.switchToDark || "Switch to Dark Mode"
+                    : controlLabels.switchToLight || "Switch to Light Mode"
+                }
               >
                 {theme === "light" ? (
                   <Moon size={18} style={{ color: "var(--color-primary)" }} />
@@ -208,37 +249,52 @@ export default function Header( ) {
             )}
 
             {/* Mobile Menu Button - Visible only on Mobile */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              style={{
-                background: "transparent",
-                border: "none",
-                cursor: "pointer",
-                display: "flex",
-                color: "var(--color-text)",
-                padding: "8px",
-                flexShrink: 0,
-              }}
-              className="md:hidden"
-              title={isMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            {mobileMenuEnabled && (
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  cursor: "pointer",
+                  display: "flex",
+                  color: "var(--color-text)",
+                  padding: "8px",
+                  flexShrink: 0,
+                }}
+                className="md:hidden"
+                title={
+                  isMenuOpen
+                    ? controlLabels.closeMenu || "Close menu"
+                    : controlLabels.openMenu || "Open menu"
+                }
+                aria-label={
+                  isMenuOpen
+                    ? controlLabels.closeMenu || "Close menu"
+                    : controlLabels.openMenu || "Open menu"
+                }
+              >
+                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            )}
           </div>
         </nav>
 
         {/* Mobile Navigation Menu - Visible only on Mobile */}
-        {isMenuOpen && (
+        {mobileMenuEnabled && isMenuOpen && (
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               gap: "var(--spacing-md)",
               paddingBottom: "var(--spacing-lg)",
-              borderTop: theme === 'light' ? "2px solid var(--color-menu-border)" : "1px solid var(--color-border)",
+              borderTop:
+                theme === "light"
+                  ? "2px solid var(--color-menu-border)"
+                  : "1px solid var(--color-border)",
               marginTop: "var(--spacing-md)",
               paddingTop: "var(--spacing-lg)",
-              backgroundColor: theme === 'light' ? "var(--color-menu-bg)" : "transparent",
+              backgroundColor:
+                theme === "light" ? "var(--color-menu-bg)" : "transparent",
               animation: "slideDown 300ms ease-out",
             }}
             className="md:hidden"
@@ -259,9 +315,15 @@ export default function Header( ) {
                       fontWeight: "700",
                       padding: "12px 16px",
                       borderRadius: "var(--radius-lg)",
-                      backgroundColor: active ? "var(--color-primary-light)" : "transparent",
-                      color: active ? "var(--color-primary)" : "var(--color-text-secondary)",
-                      border: active ? "2px solid var(--color-primary)" : "2px solid transparent",
+                      backgroundColor: active
+                        ? "var(--color-primary-light)"
+                        : "transparent",
+                      color: active
+                        ? "var(--color-primary)"
+                        : "var(--color-text-secondary)",
+                      border: active
+                        ? "2px solid var(--color-primary)"
+                        : "2px solid transparent",
                       transition: "all var(--transition-fast)",
                       cursor: "pointer",
                     }}

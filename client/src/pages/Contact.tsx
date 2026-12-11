@@ -1,41 +1,41 @@
 import { useAppData } from "@/contexts/DataContext";
 import { useState } from "react";
 import DynamicButton from "@/components/DynamicButton";
-import { Mail, Phone, MapPin, Send, Linkedin, Github } from "lucide-react";
-
-interface FormData {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-}
+import { Mail, Phone, Send, Linkedin, Github } from "lucide-react";
 
 export default function Contact() {
   const { global, content } = useAppData();
   const contactConfig = content.contact || {};
   const contactInfo = global.contact_info || {};
   const profileConfig = global.profile || {};
-  const [formData, setFormData] = useState<FormData>({ name: "", email: "", phone: "", message: "" });
+  const [formData, setFormData] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submissionFailed, setSubmissionFailed] = useState(false);
 
   const pageTitle = contactConfig.pageTitle || "Get In Touch";
   const pageSubtitle = contactConfig.pageSubtitle || "Let's discuss your next project";
-  const formspreeEndpoint = "https://formspree.io/f/mblvazwn";
+  const formConfig = contactConfig.contactForm || {};
+  const formFields = (formConfig.fields || []).filter((field: any) => field.showOnWebsite !== false);
+  const formspreeEndpoint = formConfig.submissionEndpoint || "";
+  const methodLabels = contactConfig.contactMethodLabels || {};
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (formspreeEndpoint) {
       try {
-        await fetch(formspreeEndpoint, {
+        const response = await fetch(formspreeEndpoint, {
           method: "POST",
           body: JSON.stringify(formData),
           headers: { "Content-Type": "application/json" },
         });
+        if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
         setSubmitted(true);
-        setFormData({ name: "", email: "", phone: "", message: "" });
+        setSubmissionFailed(false);
+        setFormData({});
         setTimeout(() => setSubmitted(false), 5000);
       } catch (error) {
         console.error("Error submitting form:", error);
+        setSubmissionFailed(true);
       }
     }
   };
@@ -114,7 +114,7 @@ export default function Contact() {
                     fontFamily: "'Space Grotesk', sans-serif",
                   }}
                 >
-                  Email
+                  {methodLabels.email || "Email"}
                 </h3>
                 <a
                   href={`mailto:${contactInfo.primaryEmail}`}
@@ -167,7 +167,7 @@ export default function Contact() {
                     fontFamily: "'Space Grotesk', sans-serif",
                   }}
                 >
-                  Phone
+                  {methodLabels.phone || "Phone"}
                 </h3>
                 <a
                   href={`tel:${contactInfo.phone}`}
@@ -220,7 +220,7 @@ export default function Contact() {
                     fontFamily: "'Space Grotesk', sans-serif",
                   }}
                 >
-                  LinkedIn
+                  {methodLabels.linkedin || "LinkedIn"}
                 </h3>
                 <a
                   href={contactInfo.linkedinUrl}
@@ -240,7 +240,7 @@ export default function Contact() {
                     (e.currentTarget as HTMLElement).style.textDecoration = "none";
                   }}
                 >
-                  Connect on LinkedIn
+                  {methodLabels.linkedinAction || "Connect on LinkedIn"}
                 </a>
               </div>
 
@@ -275,7 +275,7 @@ export default function Contact() {
                     fontFamily: "'Space Grotesk', sans-serif",
                   }}
                 >
-                  GitHub
+                  {methodLabels.github || "GitHub"}
                 </h3>
                 <a
                   href={contactInfo.githubUrl}
@@ -295,7 +295,7 @@ export default function Contact() {
                     (e.currentTarget as HTMLElement).style.textDecoration = "none";
                   }}
                 >
-                  View GitHub Profile
+                  {methodLabels.githubAction || "View GitHub Profile"}
                 </a>
               </div>
             </div>
@@ -338,6 +338,12 @@ export default function Contact() {
                 {contactConfig.contactForm?.title || "Send Me a Message"}
               </h2>
 
+              {formConfig.showDescription && formConfig.description && (
+                <p style={{ color: "var(--color-text-secondary)", textAlign: "center", margin: "-8px 0 24px" }}>
+                  {formConfig.description}
+                </p>
+              )}
+
               {submitted && (
                 <div
                   style={{
@@ -355,162 +361,41 @@ export default function Contact() {
               )}
 
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                <div>
-                  <label
-                    htmlFor="name"
-                    style={{
-                      display: "block",
-                      fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                      fontWeight: "600",
-                      marginBottom: "8px",
-                      color: "var(--color-text)",
-                    }}
-                  >
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    style={{
-                      width: "100%",
-                      padding: "12px 16px",
-                      fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                      border: "2px solid var(--color-border)",
-                      borderRadius: "var(--radius-md)",
-                      backgroundColor: "var(--color-bg)",
-                      color: "var(--color-text)",
-                      transition: "all var(--transition-fast)",
-                    }}
-                    onFocus={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                    }}
-                    onBlur={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    style={{
-                      display: "block",
-                      fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                      fontWeight: "600",
-                      marginBottom: "8px",
-                      color: "var(--color-text)",
-                    }}
-                  >
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    style={{
-                      width: "100%",
-                      padding: "12px 16px",
-                      fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                      border: "2px solid var(--color-border)",
-                      borderRadius: "var(--radius-md)",
-                      backgroundColor: "var(--color-bg)",
-                      color: "var(--color-text)",
-                      transition: "all var(--transition-fast)",
-                    }}
-                    onFocus={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                    }}
-                    onBlur={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="phone"
-                    style={{
-                      display: "block",
-                      fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                      fontWeight: "600",
-                      marginBottom: "8px",
-                      color: "var(--color-text)",
-                    }}
-                  >
-                    Phone Number
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    style={{
-                      width: "100%",
-                      padding: "12px 16px",
-                      fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                      border: "2px solid var(--color-border)",
-                      borderRadius: "var(--radius-md)",
-                      backgroundColor: "var(--color-bg)",
-                      color: "var(--color-text)",
-                      transition: "all var(--transition-fast)",
-                    }}
-                    onFocus={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                    }}
-                    onBlur={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    style={{
-                      display: "block",
-                      fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                      fontWeight: "600",
-                      marginBottom: "8px",
-                      color: "var(--color-text)",
-                    }}
-                  >
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={6}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    style={{
-                      width: "100%",
-                      padding: "12px 16px",
-                      fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                      border: "2px solid var(--color-border)",
-                      borderRadius: "var(--radius-md)",
-                      backgroundColor: "var(--color-bg)",
-                      color: "var(--color-text)",
-                      transition: "all var(--transition-fast)",
-                      resize: "vertical",
-                    }}
-                    onFocus={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                    }}
-                    onBlur={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                    }}
-                  />
-                </div>
-
+                {formFields.map((field: any) => (
+                  <div key={field.name}>
+                    <label htmlFor={field.name} style={{ display: "block", fontSize: "clamp(0.9rem, 2vw, 1rem)", fontWeight: "600", marginBottom: "8px", color: "var(--color-text)" }}>
+                      {field.label}{field.required ? " *" : ""}
+                    </label>
+                    {field.type === "textarea" ? (
+                      <textarea
+                        id={field.name}
+                        name={field.name}
+                        required={Boolean(field.required)}
+                        placeholder={formConfig.showPlaceholders ? (field.placeholder || undefined) : undefined}
+                        rows={field.rows || 6}
+                        value={formData[field.name] || ""}
+                        onChange={(event) => setFormData({ ...formData, [field.name]: event.target.value })}
+                        style={{ width: "100%", padding: "12px 16px", fontSize: "clamp(0.9rem, 2vw, 1rem)", border: "2px solid var(--color-border)", borderRadius: "var(--radius-md)", backgroundColor: "var(--color-bg)", color: "var(--color-text)", transition: "all var(--transition-fast)", resize: "vertical" }}
+                        onFocus={(event) => { event.currentTarget.style.borderColor = "var(--color-primary)"; }}
+                        onBlur={(event) => { event.currentTarget.style.borderColor = "var(--color-border)"; }}
+                      />
+                    ) : (
+                      <input
+                        type={field.type || "text"}
+                        id={field.name}
+                        name={field.name}
+                        required={Boolean(field.required)}
+                        placeholder={formConfig.showPlaceholders ? (field.placeholder || undefined) : undefined}
+                        value={formData[field.name] || ""}
+                        onChange={(event) => setFormData({ ...formData, [field.name]: event.target.value })}
+                        style={{ width: "100%", padding: "12px 16px", fontSize: "clamp(0.9rem, 2vw, 1rem)", border: "2px solid var(--color-border)", borderRadius: "var(--radius-md)", backgroundColor: "var(--color-bg)", color: "var(--color-text)", transition: "all var(--transition-fast)" }}
+                        onFocus={(event) => { event.currentTarget.style.borderColor = "var(--color-primary)"; }}
+                        onBlur={(event) => { event.currentTarget.style.borderColor = "var(--color-border)"; }}
+                      />
+                    )}
+                  </div>
+                ))}
+                {submissionFailed && <p role="alert" style={{ color: "var(--color-error, #b91c1c)", textAlign: "center", margin: 0 }}>{formConfig.errorMessage || "There was an error sending your message. Please try again."}</p>}
                 <DynamicButton
                   type="submit"
                   style={{
@@ -543,21 +428,6 @@ export default function Contact() {
                   <Send size={18} />
                   {contactConfig.contactForm?.submitButton || "Send Message"}
                 </DynamicButton>
-                {submitted && (
-                <div
-                  style={{
-                    padding: "16px",
-                    backgroundColor: "var(--color-success-bg)",
-                    color: "var(--color-success)",
-                    borderRadius: "var(--radius-md)",
-                    marginBottom: "24px",
-                    textAlign: "center",
-                    fontWeight: "600",
-                  }}
-                >
-                  {contactConfig.contactForm?.successMessage || "Thank you! I'll get back to you soon."}
-                </div>
-              )}
               </form>
             </div>
           </div>

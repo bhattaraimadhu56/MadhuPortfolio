@@ -36,7 +36,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 8 # Re-added to satisfy the action
+          version: 10.15.1
 
       - name: Get pnpm store directory
         shell: bash
@@ -52,7 +52,10 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install # <-- FIXED: Removed --frozen-lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check project
+        run: pnpm check
 
       - name: Build project
         # Set VITE_CUSTOM_DOMAIN=true if the deployment is for the custom domain (www.madhudata.com)

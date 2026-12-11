@@ -2,6 +2,7 @@ import { useAppData } from "@/contexts/DataContext";
 import DynamicButton from "@/components/DynamicButton";
 import { Download } from "lucide-react";
 import { resolveAssetPath } from "@/lib/pathUtils";
+import { RichTextContent } from "@/components/RichText";
 
 /**
  * About Page
@@ -15,21 +16,33 @@ export default function About() {
   const profileConfig = global.profile || {};
   const contactInfo = global.contact_info || {};
 
-  const profileImage = profileConfig.profileImage || resolveAssetPath("/images/profile.jpg");
+  const profileImage =
+    profileConfig.profileImage || resolveAssetPath("/images/profile.jpg");
   const fullName = profileConfig.fullName || "Name";
   const title = profileConfig.title || "Title";
   const personalStory = aboutConfig.personalStory || {};
   const workExperience = aboutConfig.workExperience || {};
   const education = aboutConfig.education || {};
   const certifications = aboutConfig.certifications || {};
-  const resumeUrl = contactInfo.resumeFileName || resolveAssetPath("/madhu_cv.pdf");
+  const resumeUrl =
+    contactInfo.resumeFileName || resolveAssetPath("/madhu_cv.pdf");
 
   return (
-    <div style={{ backgroundColor: "var(--color-bg)", color: "var(--color-text)", minHeight: "100vh" }}>
-
-
+    <div
+      style={{
+        backgroundColor: "var(--color-bg)",
+        color: "var(--color-text)",
+        minHeight: "100vh",
+      }}
+    >
       {/* Page Header */}
-      <section style={{ padding: "clamp(40px, 8vw, 60px) 0", backgroundColor: "var(--color-bg-secondary)", borderBottom: "1px solid var(--color-border)" }}>
+      <section
+        style={{
+          padding: "clamp(40px, 8vw, 60px) 0",
+          backgroundColor: "var(--color-bg-secondary)",
+          borderBottom: "1px solid var(--color-border)",
+        }}
+      >
         <div className="container">
           <div style={{ padding: "0 var(--spacing-md)", textAlign: "center" }}>
             <h1
@@ -58,12 +71,18 @@ export default function About() {
 
       {/* Personal Story Section */}
       {personalStory.content && (
-        <section style={{ padding: "clamp(40px, 8vw, 80px) 0", backgroundColor: "var(--color-bg)" }}>
+        <section
+          style={{
+            padding: "clamp(40px, 8vw, 80px) 0",
+            backgroundColor: "var(--color-bg)",
+          }}
+        >
           <div className="container">
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(clamp(250px, 80vw, 400px), 1fr))",
+                gridTemplateColumns:
+                  "repeat(auto-fit, minmax(clamp(250px, 80vw, 400px), 1fr))",
                 gap: "clamp(32px, 6vw, 48px)",
                 alignItems: "center",
                 padding: "0 var(--spacing-md)",
@@ -92,12 +111,14 @@ export default function About() {
                   onMouseEnter={(e) => {
                     (e.currentTarget as HTMLElement).style.boxShadow =
                       "0 0 0 12px var(--color-primary), 0 0 30px var(--color-primary)";
-                    (e.currentTarget as HTMLElement).style.transform = "scale(1.05)";
+                    (e.currentTarget as HTMLElement).style.transform =
+                      "scale(1.05)";
                   }}
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLElement).style.boxShadow =
                       "0 0 0 8px var(--color-primary-light)";
-                    (e.currentTarget as HTMLElement).style.transform = "scale(1)";
+                    (e.currentTarget as HTMLElement).style.transform =
+                      "scale(1)";
                   }}
                 >
                   <img
@@ -125,16 +146,10 @@ export default function About() {
                 >
                   {personalStory.title || "My Story"}
                 </h2>
-                <div
-                  style={{
-                    fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
-                    lineHeight: "1.8",
-                    color: "var(--color-text-secondary)",
-                    whiteSpace: "pre-wrap",
-                  }}
-                >
-                  {personalStory.content}
-                </div>
+                <RichTextContent
+                  content={String(personalStory.content)}
+                  className="about-rich-text"
+                />
               </div>
             </div>
           </div>
@@ -143,7 +158,13 @@ export default function About() {
 
       {/* Work Experience Section */}
       {workExperience.items && workExperience.items.length > 0 && (
-        <section style={{ padding: "clamp(40px, 8vw, 80px) 0", backgroundColor: "var(--color-bg-secondary)", borderTop: "1px solid var(--color-border)" }}>
+        <section
+          style={{
+            padding: "clamp(40px, 8vw, 80px) 0",
+            backgroundColor: "var(--color-bg-secondary)",
+            borderTop: "1px solid var(--color-border)",
+          }}
+        >
           <div className="container">
             <div style={{ padding: "0 var(--spacing-md)" }}>
               <h2
@@ -158,7 +179,13 @@ export default function About() {
                 {workExperience.title || "Work Experience"}
               </h2>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "clamp(24px, 4vw, 32px)" }}>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "clamp(24px, 4vw, 32px)",
+                }}
+              >
                 {workExperience.items.map((job: any, index: number) => (
                   <div
                     key={index}
@@ -170,15 +197,28 @@ export default function About() {
                       transition: "all var(--transition-base)",
                     }}
                     onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-lg)";
+                      (e.currentTarget as HTMLElement).style.borderColor =
+                        "var(--color-primary)";
+                      (e.currentTarget as HTMLElement).style.boxShadow =
+                        "var(--shadow-lg)";
                     }}
                     onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
+                      (e.currentTarget as HTMLElement).style.borderColor =
+                        "var(--color-border)";
+                      (e.currentTarget as HTMLElement).style.boxShadow =
+                        "var(--shadow-sm)";
                     }}
                   >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "12px", flexWrap: "wrap", gap: "12px" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "flex-start",
+                        marginBottom: "12px",
+                        flexWrap: "wrap",
+                        gap: "12px",
+                      }}
+                    >
                       <div>
                         <h3
                           style={{
@@ -212,16 +252,10 @@ export default function About() {
                         {job.duration}
                       </span>
                     </div>
-                    <p
-                      style={{
-                        fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
-                        color: "var(--color-text-secondary)",
-                        lineHeight: "1.6",
-                        margin: "0",
-                      }}
-                    >
-                      {job.description}
-                    </p>
+                    <RichTextContent
+                      content={String(job.description || "")}
+                      className="about-rich-text"
+                    />
                   </div>
                 ))}
               </div>
@@ -232,7 +266,13 @@ export default function About() {
 
       {/* Education Section */}
       {education.items && education.items.length > 0 && (
-        <section style={{ padding: "clamp(40px, 8vw, 80px) 0", backgroundColor: "var(--color-bg)", borderTop: "1px solid var(--color-border)" }}>
+        <section
+          style={{
+            padding: "clamp(40px, 8vw, 80px) 0",
+            backgroundColor: "var(--color-bg)",
+            borderTop: "1px solid var(--color-border)",
+          }}
+        >
           <div className="container">
             <div style={{ padding: "0 var(--spacing-md)" }}>
               <h2
@@ -250,7 +290,8 @@ export default function About() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(clamp(250px, 80vw, 350px), 1fr))",
+                  gridTemplateColumns:
+                    "repeat(auto-fit, minmax(clamp(250px, 80vw, 350px), 1fr))",
                   gap: "clamp(20px, 4vw, 32px)",
                 }}
               >
@@ -265,14 +306,20 @@ export default function About() {
                       transition: "all var(--transition-base)",
                     }}
                     onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-lg)";
-                      (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
+                      (e.currentTarget as HTMLElement).style.borderColor =
+                        "var(--color-primary)";
+                      (e.currentTarget as HTMLElement).style.boxShadow =
+                        "var(--shadow-lg)";
+                      (e.currentTarget as HTMLElement).style.transform =
+                        "translateY(-4px)";
                     }}
                     onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
-                      (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+                      (e.currentTarget as HTMLElement).style.borderColor =
+                        "var(--color-border)";
+                      (e.currentTarget as HTMLElement).style.boxShadow =
+                        "var(--shadow-sm)";
+                      (e.currentTarget as HTMLElement).style.transform =
+                        "translateY(0)";
                     }}
                   >
                     <h3
@@ -294,7 +341,7 @@ export default function About() {
                         margin: "0 0 8px 0",
                       }}
                     >
-                      {edu.institution}
+                      {edu.school || edu.institution}
                     </p>
                     <p
                       style={{
@@ -305,6 +352,12 @@ export default function About() {
                     >
                       {edu.year}
                     </p>
+                    {edu.showDetails && edu.details && (
+                      <RichTextContent
+                        content={String(edu.details)}
+                        className="about-rich-text education-rich-text"
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -315,7 +368,13 @@ export default function About() {
 
       {/* Certifications Section */}
       {certifications.items && certifications.items.length > 0 && (
-        <section style={{ padding: "clamp(40px, 8vw, 80px) 0", backgroundColor: "var(--color-bg-secondary)", borderTop: "1px solid var(--color-border)" }}>
+        <section
+          style={{
+            padding: "clamp(40px, 8vw, 80px) 0",
+            backgroundColor: "var(--color-bg-secondary)",
+            borderTop: "1px solid var(--color-border)",
+          }}
+        >
           <div className="container">
             <div style={{ padding: "0 var(--spacing-md)" }}>
               <h2
@@ -333,7 +392,8 @@ export default function About() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(clamp(250px, 80vw, 350px), 1fr))",
+                  gridTemplateColumns:
+                    "repeat(auto-fit, minmax(clamp(250px, 80vw, 350px), 1fr))",
                   gap: "clamp(20px, 4vw, 32px)",
                 }}
               >
@@ -348,14 +408,20 @@ export default function About() {
                       transition: "all var(--transition-base)",
                     }}
                     onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-lg)";
-                      (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
+                      (e.currentTarget as HTMLElement).style.borderColor =
+                        "var(--color-primary)";
+                      (e.currentTarget as HTMLElement).style.boxShadow =
+                        "var(--shadow-lg)";
+                      (e.currentTarget as HTMLElement).style.transform =
+                        "translateY(-4px)";
                     }}
                     onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
-                      (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+                      (e.currentTarget as HTMLElement).style.borderColor =
+                        "var(--color-border)";
+                      (e.currentTarget as HTMLElement).style.boxShadow =
+                        "var(--shadow-sm)";
+                      (e.currentTarget as HTMLElement).style.transform =
+                        "translateY(0)";
                     }}
                   >
                     <h3
@@ -388,6 +454,47 @@ export default function About() {
                     >
                       {cert.year}
                     </p>
+                    {cert.description && (
+                      <RichTextContent
+                        content={String(cert.description)}
+                        className="about-rich-text certification-rich-text"
+                      />
+                    )}
+                    {cert.attachmentPdf &&
+                      (() => {
+                        const media = String(cert.attachmentPdf);
+                        const url = resolveAssetPath(media);
+                        const isImage =
+                          /\.(jpe?g|png|webp|gif)(?:[?#].*)?$/i.test(media);
+                        const isDocx = /\.docx(?:[?#].*)?$/i.test(media);
+                        return isImage ? (
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-4 block"
+                            aria-label={`Open certificate image for ${cert.name}`}
+                          >
+                            <img
+                              src={url}
+                              alt={`${cert.name} certificate`}
+                              loading="lazy"
+                              className="max-h-64 w-full rounded-xl border border-[var(--color-border)] object-contain"
+                            />
+                          </a>
+                        ) : (
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="certificate-link"
+                          >
+                            {isDocx
+                              ? "Open certificate DOCX"
+                              : "View certificate PDF"}
+                          </a>
+                        );
+                      })()}
                   </div>
                 ))}
               </div>
@@ -397,7 +504,13 @@ export default function About() {
       )}
 
       {/* Download Resume CTA */}
-      <section style={{ padding: "clamp(40px, 8vw, 60px) 0", backgroundColor: "var(--color-bg)", borderTop: "1px solid var(--color-border)" }}>
+      <section
+        style={{
+          padding: "clamp(40px, 8vw, 60px) 0",
+          backgroundColor: "var(--color-bg)",
+          borderTop: "1px solid var(--color-border)",
+        }}
+      >
         <div className="container">
           <div style={{ padding: "0 var(--spacing-md)", textAlign: "center" }}>
             <DynamicButton
@@ -419,16 +532,20 @@ export default function About() {
                 transition: "all var(--transition-fast)",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.backgroundColor = "var(--color-primary-dark)";
-                (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
+                (e.currentTarget as HTMLElement).style.backgroundColor =
+                  "var(--color-primary-dark)";
+                (e.currentTarget as HTMLElement).style.transform =
+                  "translateY(-2px)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.backgroundColor = "var(--color-primary)";
-                (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+                (e.currentTarget as HTMLElement).style.backgroundColor =
+                  "var(--color-primary)";
+                (e.currentTarget as HTMLElement).style.transform =
+                  "translateY(0)";
               }}
             >
               <Download size={18} />
-              Download Resume
+              {aboutConfig.resumeButtonLabel || "Download Resume"}
             </DynamicButton>
           </div>
         </div>

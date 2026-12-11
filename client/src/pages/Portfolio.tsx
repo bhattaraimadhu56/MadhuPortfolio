@@ -2,6 +2,8 @@ import { useAppData } from "@/contexts/DataContext";
 import { useState } from "react";
 import DynamicButton from "@/components/DynamicButton";
 import { ExternalLink, Github } from "lucide-react";
+import { RichTextContent } from "@/components/RichText";
+import { resolveAssetPath } from "@/lib/pathUtils";
 
 export default function Portfolio() {
   const { content } = useAppData();
@@ -10,18 +12,34 @@ export default function Portfolio() {
 
   const pageTitle = portfolioConfig.pageTitle || "Portfolio";
   const pageSubtitle = portfolioConfig.pageSubtitle || "My Projects";
-  const projects = portfolioConfig.projects || [];
-  const allTags: string[] = Array.from(new Set(projects.flatMap((p: any) => p.tags || []))) as string[];
+  // Treat older records with no status as published.
+  const projects = (portfolioConfig.projects || []).filter(
+    (project: any) => project.status !== "draft",
+  );
+  const allTags: string[] = Array.from(
+    new Set(projects.flatMap((p: any) => p.tags || [])),
+  ) as string[];
 
   const filteredProjects = selectedTag
     ? projects.filter((p: any) => p.tags?.includes(selectedTag))
     : projects;
 
   return (
-    <div style={{ backgroundColor: "var(--color-bg)", color: "var(--color-text)", minHeight: "100vh" }}>
-
+    <div
+      style={{
+        backgroundColor: "var(--color-bg)",
+        color: "var(--color-text)",
+        minHeight: "100vh",
+      }}
+    >
       {/* Page Header */}
-      <section style={{ padding: "clamp(40px, 8vw, 60px) 0", backgroundColor: "var(--color-bg-secondary)", borderBottom: "1px solid var(--color-border)" }}>
+      <section
+        style={{
+          padding: "clamp(40px, 8vw, 60px) 0",
+          backgroundColor: "var(--color-bg-secondary)",
+          borderBottom: "1px solid var(--color-border)",
+        }}
+      >
         <div className="container">
           <div style={{ padding: "0 var(--spacing-md)", textAlign: "center" }}>
             <h1
@@ -50,7 +68,13 @@ export default function Portfolio() {
 
       {/* Filter Tags */}
       {allTags.length > 0 && (
-        <section style={{ padding: "clamp(32px, 6vw, 48px) 0", backgroundColor: "var(--color-bg)", borderBottom: "1px solid var(--color-border)" }}>
+        <section
+          style={{
+            padding: "clamp(32px, 6vw, 48px) 0",
+            backgroundColor: "var(--color-bg)",
+            borderBottom: "1px solid var(--color-border)",
+          }}
+        >
           <div className="container">
             <div style={{ padding: "0 var(--spacing-md)" }}>
               <p
@@ -77,8 +101,14 @@ export default function Portfolio() {
                   style={{
                     padding: "clamp(8px, 1.5vw, 12px) clamp(16px, 3vw, 20px)",
                     borderRadius: "var(--radius-full)",
-                    border: selectedTag === null ? "2px solid var(--color-primary)" : "2px solid var(--color-border)",
-                    backgroundColor: selectedTag === null ? "var(--color-primary)" : "transparent",
+                    border:
+                      selectedTag === null
+                        ? "2px solid var(--color-primary)"
+                        : "2px solid var(--color-border)",
+                    backgroundColor:
+                      selectedTag === null
+                        ? "var(--color-primary)"
+                        : "transparent",
                     color: selectedTag === null ? "white" : "var(--color-text)",
                     fontSize: "clamp(0.85rem, 2vw, 1rem)",
                     fontWeight: "600",
@@ -87,20 +117,25 @@ export default function Portfolio() {
                   }}
                   onMouseEnter={(e) => {
                     if (selectedTag !== null) {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                      (e.currentTarget as HTMLElement).style.backgroundColor = "var(--color-primary)";
+                      (e.currentTarget as HTMLElement).style.borderColor =
+                        "var(--color-primary)";
+                      (e.currentTarget as HTMLElement).style.backgroundColor =
+                        "var(--color-primary)";
                       (e.currentTarget as HTMLElement).style.color = "white";
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (selectedTag !== null) {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                      (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
-                      (e.currentTarget as HTMLElement).style.color = "var(--color-text)";
+                      (e.currentTarget as HTMLElement).style.borderColor =
+                        "var(--color-border)";
+                      (e.currentTarget as HTMLElement).style.backgroundColor =
+                        "transparent";
+                      (e.currentTarget as HTMLElement).style.color =
+                        "var(--color-text)";
                     }
                   }}
                 >
-                  All
+                  {portfolioConfig.allFilterLabel || "All"}
                 </button>
                 {allTags.map((tag: string) => (
                   <button
@@ -109,9 +144,16 @@ export default function Portfolio() {
                     style={{
                       padding: "clamp(8px, 1.5vw, 12px) clamp(16px, 3vw, 20px)",
                       borderRadius: "var(--radius-full)",
-                      border: selectedTag === tag ? "2px solid var(--color-primary)" : "2px solid var(--color-border)",
-                      backgroundColor: selectedTag === tag ? "var(--color-primary)" : "transparent",
-                      color: selectedTag === tag ? "white" : "var(--color-text)",
+                      border:
+                        selectedTag === tag
+                          ? "2px solid var(--color-primary)"
+                          : "2px solid var(--color-border)",
+                      backgroundColor:
+                        selectedTag === tag
+                          ? "var(--color-primary)"
+                          : "transparent",
+                      color:
+                        selectedTag === tag ? "white" : "var(--color-text)",
                       fontSize: "clamp(0.85rem, 2vw, 1rem)",
                       fontWeight: "600",
                       cursor: "pointer",
@@ -119,16 +161,21 @@ export default function Portfolio() {
                     }}
                     onMouseEnter={(e) => {
                       if (selectedTag !== tag) {
-                        (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                        (e.currentTarget as HTMLElement).style.backgroundColor = "var(--color-primary)";
+                        (e.currentTarget as HTMLElement).style.borderColor =
+                          "var(--color-primary)";
+                        (e.currentTarget as HTMLElement).style.backgroundColor =
+                          "var(--color-primary)";
                         (e.currentTarget as HTMLElement).style.color = "white";
                       }
                     }}
                     onMouseLeave={(e) => {
                       if (selectedTag !== tag) {
-                        (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                        (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
-                        (e.currentTarget as HTMLElement).style.color = "var(--color-text)";
+                        (e.currentTarget as HTMLElement).style.borderColor =
+                          "var(--color-border)";
+                        (e.currentTarget as HTMLElement).style.backgroundColor =
+                          "transparent";
+                        (e.currentTarget as HTMLElement).style.color =
+                          "var(--color-text)";
                       }
                     }}
                   >
@@ -142,20 +189,26 @@ export default function Portfolio() {
       )}
 
       {/* Projects Grid */}
-      <section style={{ padding: "clamp(40px, 8vw, 80px) 0", backgroundColor: "var(--color-bg)" }}>
+      <section
+        style={{
+          padding: "clamp(40px, 8vw, 80px) 0",
+          backgroundColor: "var(--color-bg)",
+        }}
+      >
         <div className="container">
           <div style={{ padding: "0 var(--spacing-md)" }}>
             {filteredProjects.length > 0 ? (
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(clamp(280px, 80vw, 350px), 1fr))",
+                  gridTemplateColumns:
+                    "repeat(auto-fill, minmax(clamp(280px, 80vw, 350px), 1fr))",
                   gap: "clamp(24px, 4vw, 32px)",
                 }}
               >
                 {filteredProjects.map((project: any, index: number) => (
                   <div
-                    key={index}
+                    key={project.id || `${project.title}-${index}`}
                     style={{
                       borderRadius: "var(--radius-lg)",
                       overflow: "hidden",
@@ -167,14 +220,20 @@ export default function Portfolio() {
                       height: "100%",
                     }}
                     onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-primary)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-lg)";
-                      (e.currentTarget as HTMLElement).style.transform = "translateY(-8px)";
+                      (e.currentTarget as HTMLElement).style.borderColor =
+                        "var(--color-primary)";
+                      (e.currentTarget as HTMLElement).style.boxShadow =
+                        "var(--shadow-lg)";
+                      (e.currentTarget as HTMLElement).style.transform =
+                        "translateY(-8px)";
                     }}
                     onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
-                      (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+                      (e.currentTarget as HTMLElement).style.borderColor =
+                        "var(--color-border)";
+                      (e.currentTarget as HTMLElement).style.boxShadow =
+                        "var(--shadow-sm)";
+                      (e.currentTarget as HTMLElement).style.transform =
+                        "translateY(0)";
                     }}
                   >
                     {/* Project Image */}
@@ -187,7 +246,7 @@ export default function Portfolio() {
                       }}
                     >
                       <img
-                        src={project.image}
+                        src={resolveAssetPath(project.image)}
                         alt={project.title}
                         style={{
                           width: "100%",
@@ -196,16 +255,26 @@ export default function Portfolio() {
                           transition: "transform var(--transition-base)",
                         }}
                         onMouseEnter={(e) => {
-                          (e.currentTarget as HTMLElement).style.transform = "scale(1.05)";
+                          (e.currentTarget as HTMLElement).style.transform =
+                            "scale(1.05)";
                         }}
                         onMouseLeave={(e) => {
-                          (e.currentTarget as HTMLElement).style.transform = "scale(1)";
+                          (e.currentTarget as HTMLElement).style.transform =
+                            "scale(1)";
                         }}
                       />
                     </div>
 
                     {/* Project Content */}
-                    <div style={{ padding: "clamp(16px, 3vw, 24px)", flex: "1", display: "flex", flexDirection: "column", gap: "12px" }}>
+                    <div
+                      style={{
+                        padding: "clamp(16px, 3vw, 24px)",
+                        flex: "1",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "12px",
+                      }}
+                    >
                       <h3
                         style={{
                           fontSize: "clamp(1rem, 2.5vw, 1.25rem)",
@@ -218,21 +287,21 @@ export default function Portfolio() {
                         {project.title}
                       </h3>
 
-                      <p
-                        style={{
-                          fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                          color: "var(--color-text-secondary)",
-                          lineHeight: "1.6",
-                          margin: "0",
-                          flex: "1",
-                        }}
-                      >
-                        {project.description}
-                      </p>
+                      <RichTextContent
+                        content={String(project.description || "")}
+                        className="portfolio-rich-text"
+                      />
 
                       {/* Tags */}
                       {project.tags && project.tags.length > 0 && (
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "8px" }}>
+                        <div
+                          style={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "6px",
+                            marginTop: "8px",
+                          }}
+                        >
                           {project.tags.map((tag: string, tagIndex: number) => (
                             <span
                               key={tagIndex}
@@ -284,17 +353,22 @@ export default function Portfolio() {
                               transition: "all var(--transition-fast)",
                             }}
                             onMouseEnter={(e) => {
-                              (e.currentTarget as HTMLElement).style.backgroundColor = "var(--color-primary-dark)";
+                              (
+                                e.currentTarget as HTMLElement
+                              ).style.backgroundColor =
+                                "var(--color-primary-dark)";
                             }}
                             onMouseLeave={(e) => {
-                              (e.currentTarget as HTMLElement).style.backgroundColor = "var(--color-primary)";
+                              (
+                                e.currentTarget as HTMLElement
+                              ).style.backgroundColor = "var(--color-primary)";
                             }}
                           >
                             <ExternalLink size={14} />
-                            Live View
+                            {portfolioConfig.liveButtonLabel || "Live View"}
                           </DynamicButton>
                         )}
-                        
+
                         {/* Code Button */}
                         {project.githubUrl && (
                           <DynamicButton
@@ -318,17 +392,41 @@ export default function Portfolio() {
                               transition: "all var(--transition-fast)",
                             }}
                             onMouseEnter={(e) => {
-                              (e.currentTarget as HTMLElement).style.backgroundColor = "var(--color-primary)";
-                              (e.currentTarget as HTMLElement).style.color = "white";
+                              (
+                                e.currentTarget as HTMLElement
+                              ).style.backgroundColor = "var(--color-primary)";
+                              (e.currentTarget as HTMLElement).style.color =
+                                "white";
                             }}
                             onMouseLeave={(e) => {
-                              (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
-                              (e.currentTarget as HTMLElement).style.color = "var(--color-primary)";
+                              (
+                                e.currentTarget as HTMLElement
+                              ).style.backgroundColor = "transparent";
+                              (e.currentTarget as HTMLElement).style.color =
+                                "var(--color-primary)";
                             }}
                           >
                             <Github size={14} />
-                            Code
+                            {portfolioConfig.codeButtonLabel || "Code"}
                           </DynamicButton>
+                        )}
+                        {project.attachmentPdf && (
+                          <a
+                            href={resolveAssetPath(project.attachmentPdf)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex flex-1 items-center justify-center gap-2 rounded border-2 border-[var(--color-border)] px-3 py-2 text-sm font-semibold text-[var(--color-text)] no-underline hover:border-[var(--color-primary)]"
+                          >
+                            {String(project.attachmentPdf)
+                              .toLowerCase()
+                              .endsWith(".docx")
+                              ? "DOCX attachment"
+                              : /\.(jpe?g|png|webp|gif)(?:[?#].*)?$/i.test(
+                                    String(project.attachmentPdf),
+                                  )
+                                ? "Open image attachment"
+                                : "PDF attachment"}
+                          </a>
                         )}
                       </div>
                     </div>
@@ -336,7 +434,12 @@ export default function Portfolio() {
                 ))}
               </div>
             ) : (
-              <div style={{ textAlign: "center", padding: "clamp(40px, 8vw, 80px) 0" }}>
+              <div
+                style={{
+                  textAlign: "center",
+                  padding: "clamp(40px, 8vw, 80px) 0",
+                }}
+              >
                 <p
                   style={{
                     fontSize: "clamp(1rem, 2vw, 1.25rem)",

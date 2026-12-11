@@ -1,32 +1,18 @@
-
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { defineConfig } from "vite";
+import { localCmsApi } from "./local-cms-plugin";
 
-// Conditionally load Manus plugin only if available
-let vitePluginManusRuntime: any;
-try {
-  const manusPlugin = await import("vite-plugin-manus-runtime");
-  vitePluginManusRuntime = manusPlugin.vitePluginManusRuntime;
-} catch (e) {
-  // Plugin not available, skip it
-  vitePluginManusRuntime = null;
-}
-
-// Build plugins array, only including Manus plugin if available
-const plugins = [
-  react(), 
-  tailwindcss(), 
-  
-  ...(vitePluginManusRuntime ? [vitePluginManusRuntime()] : [])
-];
-
-export default defineConfig({
-  // Determine base path dynamically: '/' for custom domain, '/MadhuPortfolio/' for GitHub Pages URL
-  // This is the definitive fix for the custom domain blank page issue.
-  base: '/',
-  plugins,
+export default defineConfig(({ command }) => ({
+  // Local development runs at the domain root. Production defaults to the
+  // GitHub Pages project path; Actions sets VITE_CUSTOM_DOMAIN=true for madhudata.com.
+  base: command === "serve"
+    ? "/"
+    : process.env.VITE_CUSTOM_DOMAIN === "true"
+      ? "/"
+      : "/MadhuPortfolio/",
+  plugins: [react(), tailwindcss(), localCmsApi(import.meta.dirname)],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
@@ -36,18 +22,17 @@ export default defineConfig({
   },
   envDir: path.resolve(import.meta.dirname),
   root: path.resolve(import.meta.dirname, "client"),
-  envPrefix: 'VITE_',
+  envPrefix: "VITE_",
   build: {
     outDir: "../dist",
     emptyOutDir: true,
-    // Optimize build for production
-    minify: 'esbuild',
+    minify: "esbuild",
     sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'ui-vendor': ['@radix-ui/react-accordion', '@radix-ui/react-dialog', '@radix-ui/react-dropdown-menu'],
+          "react-vendor": ["react", "react-dom"],
+          "ui-vendor": ["@radix-ui/react-accordion", "@radix-ui/react-dialog", "@radix-ui/react-dropdown-menu"],
         },
       },
     },
@@ -55,16 +40,9 @@ export default defineConfig({
   server: {
     port: 3000,
     strictPort: false,
-    host: true,
-    allowedHosts: [
-      ".manuspre.computer",
-      ".manus.computer",
-      ".manus-asia.computer",
-      ".manuscomputer.ai",
-      ".manusvm.computer",
-      "localhost",
-      "127.0.0.1",
-    ],
+    // The content-writing API is bound to loopback, not the local network.
+    host: "127.0.0.1",
+    allowedHosts: ["localhost", "127.0.0.1"],
     fs: {
       strict: true,
       deny: ["**/.*"],
@@ -72,6 +50,6 @@ export default defineConfig({
   },
   preview: {
     port: 3000,
-    host: true,
-  }
-});
+    host: "127.0.0.1",
+  },
+}));

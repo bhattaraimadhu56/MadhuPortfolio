@@ -21,27 +21,45 @@
     "appName": "Madhu Portfolio",
     "appLogo": "/images/logo_rounded.png",
     "navigationLinks": [
-      { "label": "Home", "href": "/" },
-      { "label": "About", "href": "/about" },
-      { "label": "Portfolio", "href": "/portfolio" },
-      { "label": "Blog", "href": "/blog" },
-      { "label": "Contact", "href": "/contact" }
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Portfolio",
+        "href": "/portfolio"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
     ],
     "enableThemeToggle": true,
-    "enableMobileMenu": true
+    "enableMobileMenu": true,
+    "interfaceLabels": {
+      "switchToDark": "Switch to Dark Mode",
+      "switchToLight": "Switch to Light Mode",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    }
   },
   "profile": {
     "fullName": "Madhu Bhattarai",
     "title": "Data Analyst | Business Intelligence Specialist",
     "location": "New Zealand",
-    "profileImage": "/images/profile.jpg",
-    "onlineStatus": true,
-    "statusColor": "#10B981"
+    "profileImage": "/images/profile.jpg"
   },
   "contact_info": {
-    "primaryEmail": "info@madhudata.com", 
-    "secondaryEmail": "madhu.datainsights@gmail.com",
-    "phone": "022 654 1537",
+    "primaryEmail": "reach@madhudata.com",
+    "phone": "02904559066",
     "githubUrl": "https://github.com/bhattaraimadhu",
     "linkedinUrl": "https://www.linkedin.com/in/madhu-bhattarai-301923344/",
     "resumeFileName": "/madhu_cv.pdf"
@@ -59,8 +77,14 @@
     },
     {
       "icon": "mail",
-      "href": "mailto:madhu.datainsights@gmail.com",
+      "href": "mailto:reach@madhudata.com",
       "label": "Email"
     }
-  ]
+  ],
+  "notFoundPage": {
+    "statusCode": "404",
+    "title": "Page Not Found",
+    "message": "Sorry, the page you are looking for doesn't exist.\nIt may have been moved or deleted.",
+    "homeButtonLabel": "Go Home"
+  }
 }

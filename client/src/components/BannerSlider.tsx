@@ -12,24 +12,38 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
   const homeConfig = content.home || {};
   const bannerConfig = homeConfig.banner || {};
   const profileConfig = global.profile || {};
-  
+
   const defaultBanners = bannerConfig.banners || [
     { image: resolveAssetPath("/images/banners/banner_01.jpg"), title: "" },
     { image: resolveAssetPath("/images/banners/banner_02.jpg"), title: "" },
     { image: resolveAssetPath("/images/banners/banner_03.jpg"), title: "" },
   ];
 
-  const displayBanners = banners.length > 0 
-    ? banners.map(b => ({ image: b, title: "" })) 
-    : defaultBanners;
-  
+  const displayBanners =
+    banners.length > 0
+      ? banners.map((b) => ({ image: b, title: "" }))
+      : defaultBanners;
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoplay, setIsAutoplay] = useState(true);
-  
+
   // Get auto-scroll interval from settings (default 5000ms)
   const autoScrollInterval = bannerConfig.autoScrollInterval || 5000;
   const showProfileOnBanner = bannerConfig.showProfileOnBanner !== false;
-  const profileImage = profileConfig.profileImage || resolveAssetPath("/images/profile.jpg");
+  const profilePosition = ["left", "center", "right"].includes(
+    bannerConfig.profilePosition,
+  )
+    ? bannerConfig.profilePosition
+    : "center";
+  const controlLabels = bannerConfig.controlLabels || {};
+  const profilePlacement =
+    profilePosition === "left"
+      ? { left: "5%", right: "auto", transform: "translate(0, 30%)" }
+      : profilePosition === "right"
+        ? { left: "auto", right: "5%", transform: "translate(0, 30%)" }
+        : { left: "50%", right: "auto", transform: "translate(-50%, 30%)" };
+  const profileImage =
+    profileConfig.profileImage || resolveAssetPath("/images/profile.jpg");
   const fullName = profileConfig.fullName || "Name";
   const title = profileConfig.title || "Title";
   const location = profileConfig.location || "Location";
@@ -46,7 +60,7 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
 
   const goToPrevious = () => {
     setCurrentIndex((prev) =>
-      prev === 0 ? displayBanners.length - 1 : prev - 1
+      prev === 0 ? displayBanners.length - 1 : prev - 1,
     );
     setIsAutoplay(false);
   };
@@ -95,7 +109,7 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
               }}
             >
               <img
-                src={banner.image}
+                src={resolveAssetPath(banner.image)}
                 alt={banner.title || `Banner ${index + 1}`}
                 style={{
                   width: "100%",
@@ -115,8 +129,8 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
                     color: "white",
                     textShadow: "2px 2px 8px rgba(0,0,0,0.7)",
                     padding: "0 20px",
-                    width: "100%",
-                    maxWidth: "1200px",
+                    width: "fit-content",
+                    maxWidth: "calc(100vw - 96px)",
                   }}
                 >
                   <h2
@@ -124,7 +138,13 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
                       fontSize: "clamp(1.2rem, 4vw, 2.5rem)",
                       fontWeight: "800",
                       margin: 0,
+                      color: "#ffffff",
+                      background: "rgba(15, 23, 42, 0.82)",
+                      border: "1px solid rgba(255, 255, 255, 0.28)",
+                      borderRadius: "16px",
+                      padding: "0.55em 0.9em",
                       fontFamily: "'Space Grotesk', sans-serif",
+                      lineHeight: 1.2,
                     }}
                   >
                     {banner.title}
@@ -137,6 +157,7 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
           {/* Previous Button */}
           <button
             onClick={goToPrevious}
+            aria-label={controlLabels.previous || "Previous banner"}
             style={{
               position: "absolute",
               left: "clamp(12px, 3vw, 24px)",
@@ -173,6 +194,7 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
           {/* Next Button */}
           <button
             onClick={goToNext}
+            aria-label={controlLabels.next || "Next banner"}
             style={{
               position: "absolute",
               right: "clamp(12px, 3vw, 24px)",
@@ -222,8 +244,12 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
               <button
                 key={index}
                 onClick={() => goToSlide(index)}
+                aria-label={`${controlLabels.showSlide || "Show banner"} ${index + 1}`}
                 style={{
-                  width: index === currentIndex ? "clamp(24px, 5vw, 32px)" : "clamp(8px, 2vw, 12px)",
+                  width:
+                    index === currentIndex
+                      ? "clamp(24px, 5vw, 32px)"
+                      : "clamp(8px, 2vw, 12px)",
                   height: "clamp(8px, 2vw, 12px)",
                   borderRadius: "50%",
                   backgroundColor:
@@ -257,8 +283,7 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
             style={{
               position: "absolute",
               bottom: "0",
-              left: "50%",
-              transform: "translate(-50%, 30%)", // 30% extends below banner
+              ...profilePlacement,
               zIndex: 15,
               width: "clamp(300px, 80%, 600px)",
               padding: "0 var(--spacing-md)",
@@ -291,7 +316,8 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
                   borderRadius: "50%",
                   overflow: "hidden",
                   border: "4px solid var(--color-primary)",
-                  boxShadow: "0 0 0 4px var(--color-bg), 0 0 20px rgba(0,102,255,0.3)",
+                  boxShadow:
+                    "0 0 0 4px var(--color-bg), 0 0 20px rgba(0,102,255,0.3)",
                   flexShrink: 0,
                   transition: "all 0.4s ease",
                   cursor: "pointer",
@@ -347,14 +373,15 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
                     gap: "6px",
                   }}
                 >
-                  <MapPin size={18} style={{ color: "var(--color-accent)" }} /> {location}
+                  <MapPin size={18} style={{ color: "var(--color-accent)" }} />{" "}
+                  {location}
                 </p>
               </div>
             </div>
           </div>
         )}
       </section>
-      
+
       {/* Glowing Hover Effects Styles */}
       <style>{`
         /* Profile Card Glowing Hover Effect */
