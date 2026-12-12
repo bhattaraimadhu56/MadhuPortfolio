@@ -135,7 +135,10 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
                 >
                   <h2
                     style={{
-                      fontSize: "clamp(0.625rem, 3.125vw, 2.5rem)",
+                      fontSize:
+                        banner.title === "Building End-to-End BI Solutions"
+                          ? "clamp(0.8125rem, 4.1vw, 2.5rem)"
+                          : "clamp(0.625rem, 3.125vw, 2.5rem)",
                       fontWeight: "800",
                       margin: 0,
                       color: "#fff",
