@@ -1,30 +1,42 @@
 {
   "pageTitle": "About Me",
-  "pageSubtitle": "Passionate data analyst with a proven track record of transforming complex datasets into actionable business insights",
+  "pageSubtitle": "Data Analyst and BI Developer with hands-on experience in ETL, data modelling, reporting and analytics.",
   "personalStory": {
-    "title": "My Story",
-    "content": "I'm a dedicated data analyst with a passion for uncovering insights from complex datasets. With over 5 years of experience in business intelligence and data visualization, I've helped numerous organizations make data-driven decisions that drive growth and efficiency.\n\nMy journey in data analytics began with a fascination for how data can tell stories and reveal hidden patterns. Since then, I've developed expertise in transforming raw data into actionable insights using industry-leading tools and methodologies.\n\nWhen I'm not analyzing data, you can find me exploring new data visualization techniques, contributing to open-source projects, or mentoring aspiring data analysts."
+    "title": "My Approach to Data",
+    "content": "I’m Madhu Sudan Bhattarai, a Data Analyst and BI Developer based in New Zealand. I build practical analytics solutions across the BI lifecycle, from extracting and validating data to designing data models and presenting findings through reports and dashboards.\n\nAt MVP Studio, I delivered an end-to-end BI solution using SSIS, star-schema modelling, SSRS and Power BI. I also built Python and MySQL pipelines for real-world market data and used exploratory and statistical analysis to surface trends and anomalies. My earlier roles in support work, hospitality supervision and production strengthened my attention to detail, communication and understanding of operational data.\n\nI enjoy sharing what I learn. I mentor peers in SQL, data modelling and report development, and have supported learning sessions with groups of 35+ and 15+ participants. I use Generative AI and Microsoft Copilot to support my analytical workflows. I am seeking a Data Analyst or BI Developer role where I can contribute technical skills and a collaborative mindset."
   },
   "workExperience": {
-    "title": "Work Experience",
+    "title": "Professional Experience",
     "items": [
       {
-        "position": "Data Analyst",
-        "company": "MVP Studio",
-        "duration": "2022 - Present",
-        "description": "Leading data analysis initiatives, creating dashboards, and providing strategic insights to drive business decisions. Responsible for designing and implementing analytics solutions that support executive-level decision making."
+        "position": "Data Analyst Intern",
+        "company": "MVP Studio · Remote, New Zealand",
+        "duration": "March 2026 – Present",
+        "description": "Delivered an end-to-end BI solution using SSIS ETL, star-schema dimensional modelling, SSRS reporting and interactive Power BI dashboards. The project mentor commended the quality and professional design. Built and maintained Python (Pandas, NumPy) and MySQL pipelines to ingest, process and validate real-world market data. Conducted exploratory and statistical analysis, improved SSRS reports with dynamic search parameters and row-limit controls, and mentored peers. Co-facilitated C.O.M.P.L.E.T.E. Masterclasses for 35+ participants and led Team V sessions for 15+ participants."
       },
       {
-        "position": "Data Analyst",
-        "company": "Previous Company",
-        "duration": "2020 - 2022",
-        "description": "Analyzed business data, created visualizations, and supported decision-making processes. Developed automated reporting solutions that reduced manual reporting time by 60%."
+        "position": "Support Worker",
+        "company": "Healthcare NZ · Christchurch, New Zealand",
+        "duration": "July 2024 – Present",
+        "description": "Maintained confidential client records and documented observations and incidents in line with privacy regulations and healthcare standards. Kept care information accurate and organized, monitored client conditions, and communicated with clients, families and healthcare teams while managing multiple priorities."
       },
       {
-        "position": "Junior Data Analyst",
-        "company": "First Company",
-        "duration": "2019 - 2020",
-        "description": "Assisted in data collection, cleaning, and basic analysis tasks. Learned foundational SQL and data visualization principles."
+        "position": "Supervisor",
+        "company": "Everest Food New Zealand Ltd · Cromwell, New Zealand",
+        "duration": "December 2021 – June 2024",
+        "description": "Analysed sales, cost, inventory, labour and wastage data. Prepared daily, weekly and monthly performance reports covering revenue, expenses and wastage. Used historical analysis and forecasting to inform pricing and procurement, then presented insights to the business owner."
+      },
+      {
+        "position": "Assistant Supervisor",
+        "company": "Everest Food New Zealand Ltd · Dunedin, New Zealand",
+        "duration": "June 2021 – November 2021",
+        "description": "Supported data collection and reporting across reservations, sales and customer feedback. Maintained inventory records, reconciled stock data and reviewed customer feedback to identify service improvement opportunities."
+      },
+      {
+        "position": "Production Assistant",
+        "company": "Quality Bakers · Auckland, New Zealand",
+        "duration": "January 2019 – May 2021",
+        "description": "Recorded and verified production, inventory and compliance data. Monitored output against quality standards and flagged inconsistencies to support process improvement."
       }
     ]
   },
@@ -32,17 +44,17 @@
     "title": "Education",
     "items": [
       {
-        "degree": "Graduate Diploma in Information Technology",
-        "school": "Auckland Institute of Studies",
-        "year": "2016",
-        "details": "Graduated with honors. Specialized in statistical analysis and machine learning.",
+        "degree": "Postgraduate Certificate in Business",
+        "school": "UUNZ Institute of Business · Auckland, New Zealand",
+        "year": "November 2018",
+        "details": "",
         "showDetails": false
       },
       {
-        "degree": "Data Analytics Certification",
-        "school": "Online Platform",
-        "year": "2020",
-        "details": "Advanced data analysis and visualization. Completed capstone project on predictive analytics.",
+        "degree": "Graduate Diploma in Information Technology",
+        "school": "Auckland Institute of Studies (AIS) · Auckland, New Zealand",
+        "year": "September 2016",
+        "details": "",
         "showDetails": false
       }
     ]
@@ -51,19 +63,18 @@
     "title": "Certifications",
     "items": [
       {
-        "name": "Certified Data Analyst",
-        "issuer": "Professional Organization",
-        "year": "2021"
+        "name": "AI Skills Boost Certification",
+        "issuer": "Industry Connect (NZ)",
+        "year": "May 2026",
+        "description": "",
+        "attachmentPdf": ""
       },
       {
-        "name": "Advanced SQL Certification",
-        "issuer": "Online Platform",
-        "year": "2022"
-      },
-      {
-        "name": "Tableau Desktop Specialist",
-        "issuer": "Tableau",
-        "year": "2023"
+        "name": "Business Intelligence / Data Analyst Expert Certification",
+        "issuer": "Industry Connect (NZ)",
+        "year": "February 2026",
+        "description": "",
+        "attachmentPdf": ""
       }
     ]
   },

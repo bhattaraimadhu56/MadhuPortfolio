@@ -1,9 +1,9 @@
 {
   "pageTitle": "Get in Touch",
-  "pageSubtitle": "I'd love to hear from you. Let's discuss how I can help with your data analysis needs.",
+  "pageSubtitle": "I’m currently seeking a Data Analyst or BI Developer role in New Zealand. Please get in touch to discuss an opportunity or professional collaboration.",
   "contactForm": {
     "title": "Send Me a Message",
-    "description": "Fill out the form below and I'll get back to you as soon as possible.",
+    "description": "For Data Analyst or BI Developer opportunities, analytics discussions or collaboration, send a message and I’ll get back to you as soon as possible.",
     "fields": [
       {
         "name": "name",
@@ -38,15 +38,15 @@
         "name": "message",
         "label": "Message",
         "type": "textarea",
-        "placeholder": "Tell me about your project or inquiry...",
+        "placeholder": "Tell me about the role, opportunity or question...",
         "required": true
       }
     ],
     "submitButton": "Send Message",
-    "successMessage": "Thank you for your message! I'll get back to you soon.",
+    "successMessage": "Thank you for your message! I’ll get back to you soon.",
     "errorMessage": "There was an error sending your message. Please try again.",
     "submissionEndpoint": "https://formspree.io/f/mblvazwn",
-    "showDescription": false,
+    "showDescription": true,
     "showPlaceholders": false
   },
   "contactMethodLabels": {

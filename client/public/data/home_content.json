@@ -6,23 +6,23 @@
     "banners": [
       {
         "image": "/images/banners/banner_01.jpg",
-        "title": "Transforming Data into Actionable Insights"
+        "title": "Building End-to-End BI Solutions"
       },
       {
         "image": "/images/banners/banner_02.jpg",
-        "title": "Unlock the Power of Your Data"
+        "title": "From ETL Pipelines to Interactive Reporting"
       },
       {
         "image": "/images/banners/banner_03.jpg",
-        "title": "Data-Driven Decisions for Business Growth"
+        "title": "Designing Reliable Data Models"
       },
       {
         "image": "/images/banners/banner_04.jpg",
-        "title": "From Raw Data to Strategic Intelligence"
+        "title": "Analyzing Market Data with Python and SQL"
       },
       {
         "image": "/images/banners/banner_05.jpg",
-        "title": "Empowering Success Through Analytics"
+        "title": "Clear Reporting Through Data Quality"
       }
     ],
     "controlLabels": {
@@ -31,62 +31,82 @@
       "showSlide": "Show banner"
     }
   },
-  "heroTagline": "Welcome to My Portfolio",
-  "heroHeading": "Transforming Data into Actionable Insights",
-  "heroSubheading": "Data Analyst | Business Intelligence Specialist",
+  "heroTagline": "DATA ANALYST | BI DEVELOPER",
+  "heroHeading": "From Data to Clear, Actionable Insights",
+  "heroSubheading": "Building practical BI solutions with Power BI, SQL, Python and Microsoft data tools.",
   "skillsTitle": "Technical Skills",
-  "skillsSubtitle": "Proficient in a wide range of data analysis tools and technologies",
+  "skillsSubtitle": "Tools and methods across data analysis, ETL, warehousing and business intelligence.",
   "skills": [
     {
-      "name": "Python",
-      "icon": "🐍"
-    },
-    {
-      "name": "SQL",
-      "icon": "🗄️"
-    },
-    {
-      "name": "Tableau",
+      "name": "Power BI",
       "icon": "📊"
     },
     {
-      "name": "Power BI",
-      "icon": "📈"
+      "name": "DAX",
+      "icon": "🧮"
     },
     {
-      "name": "Excel",
+      "name": "SQL · SQL Server · MySQL",
+      "icon": "🗄️"
+    },
+    {
+      "name": "Python · Pandas · NumPy · PySpark",
+      "icon": "🐍"
+    },
+    {
+      "name": "SSIS",
+      "icon": "🔄"
+    },
+    {
+      "name": "SSRS",
       "icon": "📑"
     },
     {
-      "name": "R",
-      "icon": "📉"
+      "name": "Microsoft Fabric",
+      "icon": "☁️"
     },
     {
-      "name": "Machine Learning",
+      "name": "Azure Data Factory",
+      "icon": "🔗"
+    },
+    {
+      "name": "Excel · Power Query",
+      "icon": "📈"
+    },
+    {
+      "name": "Dimensional Modelling · Star Schema",
+      "icon": "🧱"
+    },
+    {
+      "name": "Jupyter Notebooks · SSMS",
+      "icon": "💻"
+    },
+    {
+      "name": "Generative AI · Microsoft Copilot",
       "icon": "🤖"
     },
     {
-      "name": "Statistics",
-      "icon": "📐"
+      "name": "GitHub Copilot",
+      "icon": "🛠️"
     }
   ],
-  "achievementsTitle": "Key Achievements",
-  "achievementsSubtitle": "Delivering excellence in data analytics and business intelligence",
+  "achievementsTitle": "Selected Experience",
+  "achievementsSubtitle": "Practical work in BI delivery, analytics and knowledge sharing.",
   "achievements": [
     {
-      "icon": "award",
-      "title": "Certified Data Analyst",
-      "description": "Professional certification in data analytics"
+      "icon": "📊",
+      "title": "End-to-End BI Delivery",
+      "description": "Delivered a BI solution using SSIS ETL, star-schema dimensional modelling, SSRS reporting and interactive Power BI dashboards. The project mentor commended its quality and professional design."
     },
     {
-      "icon": "users",
-      "title": "5+ Projects Delivered",
-      "description": "Successfully completed data analysis projects"
+      "icon": "🔄",
+      "title": "Automated Data Pipelines",
+      "description": "Built Python and MySQL pipelines to ingest, process and validate real-world market data. Used exploratory and statistical analysis to identify trends and anomalies."
     },
     {
-      "icon": "target",
-      "title": "98% Client Satisfaction",
-      "description": "Consistently exceeding expectations"
+      "icon": "🤝",
+      "title": "Mentoring and Knowledge Sharing",
+      "description": "Mentored peers in SQL, data modelling and report development. Co-facilitated C.O.M.P.L.E.T.E. Masterclasses for 35+ participants and led Team V sessions for 15+ participants. Recognised for communication, contribution, motivation, leadership, rapport on SkillSwap and IC advocacy."
     }
   ]
 }

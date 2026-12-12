@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "siteTitle": "Madhu Bhattarai - Data Analyst Portfolio",
-    "siteDescription": "Professional portfolio showcasing data analytics projects, visualizations, and insights. Specializing in business intelligence, predictive analytics, and data-driven decision making.",
+    "siteTitle": "Madhu Sudan Bhattarai | Data Analyst & BI Developer Portfolio",
+    "siteDescription": "Portfolio of Madhu Sudan Bhattarai, a New Zealand-based Data Analyst and BI Developer with hands-on experience in Power BI, SQL, Python, ETL and business intelligence.",
     "siteUrl": "https://www.madhudata.com",
     "faviconPath": "/images/logo_rounded.png",
     "appleTouchIconPath": "/images/logo_rounded.png"
@@ -52,8 +52,8 @@
     }
   },
   "profile": {
-    "fullName": "Madhu Bhattarai",
-    "title": "Data Analyst | Business Intelligence Specialist",
+    "fullName": "Madhu Sudan Bhattarai",
+    "title": "Data Analyst | BI Developer",
     "location": "New Zealand",
     "profileImage": "/images/profile.jpg"
   },
