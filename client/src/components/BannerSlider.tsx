@@ -135,16 +135,14 @@ export default function BannerSlider({ banners = [] }: BannerSliderProps) {
                 >
                   <h2
                     style={{
-                      fontSize: "clamp(1.2rem, 4vw, 2.5rem)",
+                      fontSize: "clamp(0.625rem, 3.125vw, 2.5rem)",
                       fontWeight: "800",
                       margin: 0,
-                      color: "#ffffff",
-                      background: "rgba(15, 23, 42, 0.82)",
-                      border: "1px solid rgba(255, 255, 255, 0.28)",
-                      borderRadius: "16px",
-                      padding: "0.55em 0.9em",
+                      color: "#fff",
+                      border: "none",
                       fontFamily: "'Space Grotesk', sans-serif",
                       lineHeight: 1.2,
+                      whiteSpace: "nowrap",
                     }}
                   >
                     {banner.title}
